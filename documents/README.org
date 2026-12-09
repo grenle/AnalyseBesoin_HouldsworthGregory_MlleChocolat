@@ -125,6 +125,14 @@ techniciens et 3 planificateurs largement sur papier.
 - Autres parties prenantes: Dirigeant(e) de la PME, clients de l'entreprise
 - Tiers: système de facturation existant ? CRM ?
 
+** Backlog de user stories
+
+« En tant que…, je veux…, afin de… »
+- au moins deux critères d’acceptation (format Given / When / Then accepté) ;
+- une priorité MoSCoW (Must, Should, Could, Won’t).
+
+En tant que technicien, je veux consulter mon emploi du temps afin de 
+
 ** Besoins fonctionels
 
 - Titre et description : Action ou service attendu.
@@ -145,12 +153,14 @@ techniciens et 3 planificateurs largement sur papier.
 - concerné: planificateur
 - gestion/io: uniquement les entretiens à venir qui sont convenus sur une base récurente
 - acceptation: les évènement automatiquement déclenchés à la fréquence convenue sont visibles et différenciés sur le tableau de bord du back-office, les associer à un technicien est aussi simple que n'importe quelle intervention.
+- Priorité: haute
 
 *** Voir le statut des interventions
 
 - concerné: planificateur
 - getsion/io: filtres des intervention suivant statut.
 - acceptation: lors d'un appel client, il est rapide de se renseigner sur l'état ("En route", "Sur place", "En attente de pièce" ou "Terminé") d'une intervention.
+- Priorité: haute
 
 *** S'informer de son planning plusieurs jours à l'avance
 
