@@ -70,12 +70,6 @@
 
 * Persona
 
-Nom / Rôle : [Prénom] – [Rôle dans le système]
-Citation : « [Phrase résumant son besoin] »
-Contexte & Matériel : [Lieu, appareil principal, fréquence]
-Profil technique : [Niveau d'aisance + contraintes d'accessibilité éventuelles]
-Objectif principal : [Ce qu'il veut accomplir]
-Frustrations : [2 ou 3 blocages majeurs]
 Scénario type : [Action concrète du début à la fin]
 
 ** Bob — technicien expérimenté
@@ -131,7 +125,137 @@ techniciens et 3 planificateurs largement sur papier.
 - au moins deux critères d’acceptation (format Given / When / Then accepté) ;
 - une priorité MoSCoW (Must, Should, Could, Won’t).
 
-En tant que technicien, je veux consulter mon emploi du temps afin de 
+-----
+
+#+begin_quote
+En tant que Bob, je veux voir mon emploi du temp au moins une
+semaine à l'avance dans une vue calendrier claire pour que je puisse
+organiser ma vie de famille et mes occupations diverses et variées
+sans surprises.
+#+end_quote
+
+- Given :: Je suis sur l'application
+- When :: N'importe quand
+- Then :: Je vois mes rendez-vous à venir
+- priorité MoSCoW :: Must
+
+-----
+
+#+begin_quote
+En tant que Bob, je veux recevoir une notification claire et unique
+lorsqu'un changement de dernière minute est décidé par les
+planificateurs. De cette façon, je n'ai pas besoin de regarder mon
+téléphone tout le temps.
+#+end_quote
+
+- Given :: Je suis au travail, ou au repos
+- When :: Un planificateur décide de changer mon emploi du temps près dans la temps
+- Then :: Je reçois une notification claire
+- priorité MoSCoW :: Should
+
+-----
+
+#+begin_quote
+En tant qu'Éléonore Je veux que mes interventions quotidiennes soient
+automatiquement synchronisées avec mes applications (cartes,
+calendrier) pour que je puisse décider rapidement du meilleur trajet.
+#+end_quote
+
+- Given :: J'ouvre mon appli avant de partir travailler
+- When :: Je regarde mes rendez-vous à venir
+- Then :: Je peux aller dans maps pour y trouver le meilleur chemin
+- priorité MoSCoW :: Won't
+
+-----
+
+#+begin_quote
+En tant que Bob, je veux que l'app ait de gros boutons, a haut contraste, et des écrans
+simple pas-à-pas, bour que je puisse tappoter mon chemin rapidement avec mes
+gros doigts dans mes gros gants.
+#+end_quote
+
+- Given :: J'utilise l'application
+- When :: Avec mes gants de travail
+- Then :: Rien n'est difficile d'accès ou obscur
+- priorité MoSCoW :: Must
+
+-----
+
+#+begin_quote
+En tant que Bob, je veux pouvoir clore une intervention même quand je
+suis dans un sous-sol froid, humide sans aucun signal. Je n'aurai
+alors pas besoin de faire l'antenne dehors.
+#+end_quote
+
+- Given :: Je suis en intervention dans un sous-sol
+- When :: Je veux utiliser l'application pour envoyer les documents, bons signé compris
+- Then :: L'application ne me force pas à trouver du réseau, tout marche comme si elle était connectée
+- priorité MoSCoW :: Must
+
+-----
+
+#+begin_quote
+En tant qu'Éléonore, je veux que les photos prises avec l'application
+soient rangées avec le dossier d'intervention et reste bien en dehors
+des mes photos persos.  Je ne veux pas voir ma gallerie pleine de CVC
+mourrants.
+#+end_quote
+
+- Given :: Je termine mon intervention
+- When :: J'ajoute une photographie de l'intervention au dossier
+- Then :: La photographie n'arrive pas dans ma gallerie
+- priorité MoSCoW :: Should (automated testing though ? POC ?)
+
+-----
+
+#+begin_quote
+En tant qu'Éléonore, je veux rapidement annoter ou «tagger» les photos
+(avant/après) juste après la prise de vue, pour que mon rapport soit
+bien propre. Comme mon travail.
+#+end_quote
+
+- Given :: Je prend un photo pour constater l'état matériel à l'étape d'une intervention
+- When :: Je rajoute du texte ou un label
+- Then :: Le rapport conserve les annotations (les deux sortes serait parfait: avant/après et notes libres)
+- priorité MoSCoW :: Could (Writing meta in a picture is doable ... and easy, server side)
+
+-----
+
+#+begin_quote
+En tant qu'Éléonore, je veux scanner le code part ou selectionner la
+pièce remplacée d'une liste pré-remplie au lieu de tapper
+manuellement. Je n'aime pas rentrer les mêmes infos encore et encore.
+#+end_quote
+
+- Given :: J'ai remplacé une pièce
+- When :: Je fais mon rapport
+- Then :: L'identité de la pièce est faile à trouver
+- priorité MoSCoW :: Could
+
+#+begin_quote
+En tant qu'Éléonore, je veux que l'application génère et envoie par
+e-mail les 3 copies du bon d'intervention à la signature par le
+client, pour que je n'ai plus jamais besoin de toucher du papier
+carbone.
+#+end_quote
+
+- Given :: J'ai fait signé le bon par le client
+- When :: Je valide la cloture de l'intervention
+- Then :: L'application, ou le serveur, je ne sais pas, envoie les copies aux personnes intéressées
+- priorité MoSCoW :: Must
+
+-----
+
+#+begin_quote
+En tant que Bob, je veux une checklist simple et lisible (photos
+incluses, pièces rechange notées, signature client) que je puisse
+partir l'esprit tranquille.
+#+end_quote
+
+- Given :: Je pense avoir mis toutes les pièces au dossier d'intervention
+- When :: Je suis prêt à cloturer
+- Then :: L'écran me montre tout de suite si le dossier est complet.
+- priorité MoSCoW :: Should.
 
 ** Besoins fonctionels
 
