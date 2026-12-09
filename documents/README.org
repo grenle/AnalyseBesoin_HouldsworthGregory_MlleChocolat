@@ -1,0 +1,195 @@
+#+TITLE:CDA Application mobile Thermia Terrain
+#+OPTIONS: toc:nil author:nil date:nil
+#+LATEX_HEADER: \usepackage[a4paper,text={6.25in,9in}, truedimen]{geometry}
+
+* Questions
+
+- L'équipe de planification est-elle stable dans le temps ?
+- Les techniciens sont-ils tous également habilités ?
+- Qui signe le bon: client et technicien ?
+- quels sont les types d'intervention (contrat, urgence, suivi)
+- Pour éviter une contre-visite, un technicien peut-il soumettre un devi automatique au client en cas de changement de pièce couteuse (la pièce et/ou le remplacement)
+- Pour une intervention de type entretien "Attestation d'entretien"
+  doit-elle être délivrée ? Sous quelle forme ?
+- Comment sont réalisés les emplois du temps ?
+  - Les techniciens sont-ils alloués à un planificateur ? Par zone ?
+  - Avec quelle avance moyenne les emplois du temps sont-ils connus ?
+  - Comment les changements sont-ils gérés (urgence, absence
+    technicien, changement client) ? Combien de temps faut-il en
+    moyenne pour réattribuer une intervention dans les deux cas ?
+    Lorsque judicieux, faut-il que l'app technicien pousse la nouvelle
+    intervention dès quelle est enregistrée ? Sous quelle forme ?
+    Comment les ramifications sont-elles traités (changement de
+    planning pour plusieurs techniciens, retard pour les clients ...)
+- A quoi ressemble le SMS du soir, est-il structuré ? Si oui, peut-on
+  s'en inspirer pour la maquette de l'app ?
+- Quels documents, hors bons et photos, sont-ils créés dans le cadre
+  d'un intervention ?
+- Les techniciens possèdent-ils un badge ? (pour identification rapide
+  dans l'app)
+- Un bon pour le client, un bon pour l'entreprise, ... un bon pour
+  l'assurance ? Sous quelle forme faut-il les envoyer aux autres ?
+  Pour l'entreprise, peut-elle les conserver uniquement en numérique ?
+  Combien de temps faut-il les conserver, avec les dossiers
+  d'intervention ? Les tâches plus anciennes peuvent-elles être mise
+  sur du stockage plus lent, moins interrogeable.
+- De quelles informations doivent disposer les planificateurs en temps
+  +/- réel (statut technicien - en route, travail, pause, mort, statut
+  intervention - diagnostic, en cours, en attende de pièce)
+- Si l'application reste locale jusqu'à l'obtention du réseau et se
+  synchronise, comment se gère les conflits ?
+- rubrique obligatoires sur l bon ?
+- les champs devraient-ils être préremplis ? Lesquels ? (limite saisie
+  avec gants)
+- Les techniciens doivent-ils saisir des données bien typées
+  (checklists, BOM, ...), peuvent-ils enregistrer des notes vocales ?
+  Sont-elles aussi stockées sur le serveur ? Quel est le cadre légal
+  pour ces documents ?
+- Combien de photos sont prises, quand (avant, pendant,
+  après). Sont-elles localement dans un dossier séparé du dossier
+  perso voir du dossier image du profil ? Ces fichiers doivent-ils
+  porter des informations supplémentaires (GPS, date et heure) ?
+- La signature sur mobile suffit-elle pour les cas de litiges ?
+  Quelles informations doivent accompagner la signature (nom,
+  fonction, date/heure, motifs refus sans signature -- et alors: l'un OU l'autre ?) ?
+- A quoi ressemble le document final ?
+- Quels sont les principaux facteurs de lenteur pour la facturation:
+  la saisie, la vérification des infos et tarifs appliqués, la
+  validation ?
+- De quoi a besoin l'assistante: validation (avec aide), revue bons avant enoi compta, veut-elle exporter (vers logiciel facturation, PDF, ...)
+- Peut-on classifier les litiges, si oui: quels sont les plus fréquents, que peut-on faire techniquement pour qu'ils le soient moins ?
+- Un bon validé peut-il être modifier ou supprimer (a priori non
+  ... mais si oui, par qui, et dans quel cadre, avec quels documents
+  supplémentaire -- motivation, validation par hierarchie, ...) Est-ce
+  une modification ou un nouvel évènement qui change la présentation,
+  pas les données ?
+- Les SMS/e-mail client sont-ils automatiques ou manuel, à la planification ou au départ technicien ?)
+- Sous quelle forme le client reçoit-il son bon ? (PDF par e-mail, téléchargement via un lien, impression/envoi manuel ?)
+- Ou se trouve les données clients, sites, partenaires, fournisseurs et historique et quelles sont les structures existentes ? Faudra-t-il importer ces données ?
+- Quels sont les critèes de réussite les plus importants: délai facture de 10/15jours → ?, photos attachées au dossier ?
+
+* Analyse Besoin
+
+** Contexte et objectifs du projet
+
+PME de génie thermique de Seine-Saint-Denis gère une équipe de 28
+techniciens et 3 planificateurs largement sur papier.
+
+- Les techniciens sont informés de leur planning du jour la veille au soir : planning visible sur l'app côté technicien
+- Les bons d'interventions sur papier sont fragiles : passage au digital
+- Les documents d'intervention sont stockés localement par chaque
+  technicien, photos uniquement, problème pour gérer les stocks de
+  pièces, les litiges : le numérique aussi pour les photos et notes d'interventions, qui sont envoyés au back pour stockage, archivage
+- Les clients ne connaissent pas précisément le moment de l'intervention : envoyer rappels à une semaine et la veille de l'intervention
+
+| inclus                         | exclu                    |
+|--------------------------------+--------------------------|
+| BOP: gestion planning          | Gestion stock pièces     |
+| BOT: visualisation  planning   | Prise de rdv via web/app |
+| BOT: remplissage bon           | Aide à la plannification |
+| BOT: signature bon par client  |                          |
+| BOT: prise photos / envoi back |                          |
+| BOT: nomenclature produit      |                          |
+
+** Acteurs et parties prenantes
+
+- Utilisateurs finaux: Techniciens, Planificateurs
+- Autres parties prenantes: Dirigeant(e) de la PME, clients de l'entreprise
+- Tiers: système de facturation existant ? CRM ?
+
+** Besoins fonctionels
+
+- Titre et description : Action ou service attendu.
+- Acteur concerné : Qui déclenche ou utilise la fonction.
+- Règles de gestion et entrées/sorties : Conditions, validations, données attendues.
+- Critères d'acceptation : Condition concrète qui valide que le besoin est couvert.
+- Priorité : Must / Should / Could / Won't (ou haute / moyenne / basse).
+
+*** Ajouter/Annuler/Modifier une intervention à un technicien
+
+- concerné: planificateur
+- gestion/io: emploi du temps existants, et lieu de la nouvelle intervention
+- acceptation: s'il est aisé de trouver un technicien libre dont l'emploi du temps concorde avec la nouvelle intervention. Il ne doit pas être possible, si les techniciens sont "alloués" à un planificateur, d'associer un technicien dont on a pas la charge. On doit, en revanche, pouvoir passer l'item à un des autres planificateurs. En cas de modification, il n'est pas possible d'avoir des interventions qui se chevachent ou se suivent trop rapidement (valeur "en dur" pour le moment)
+- Priorité: haute
+
+*** Voir les entretiens récurrents (contrats)
+
+- concerné: planificateur
+- gestion/io: uniquement les entretiens à venir qui sont convenus sur une base récurente
+- acceptation: les évènement automatiquement déclenchés à la fréquence convenue sont visibles et différenciés sur le tableau de bord du back-office, les associer à un technicien est aussi simple que n'importe quelle intervention.
+
+*** Voir le statut des interventions
+
+- concerné: planificateur
+- getsion/io: filtres des intervention suivant statut.
+- acceptation: lors d'un appel client, il est rapide de se renseigner sur l'état ("En route", "Sur place", "En attente de pièce" ou "Terminé") d'une intervention.
+
+*** S'informer de son planning plusieurs jours à l'avance
+
+- concerné: technicien
+- gestion/io: N/A
+- acceptation: si le technicien peut suivre son emploi du temps dans le futur (autant qu'il est planifié) et dans le passé (4 mois, environ). Un technicien ne /peut pas/ voir les interventions des autres, et ne peut pas les modifier lui-même.
+- Priorité: haute
+
+*** Remplir un bon
+
+- concerné: technicien
+- gestion/io: information pré-remplie (voir question) suivant le modèle de bon, validé par le technicien.
+- acceptation: le technicien peut remplir le bon suivant les modalités de l'entreprise et l'enregistrer. Elle est envoyée au serveur dès que son appareil est en réseau.
+- priorité: haute
+
+*** Remplir le dossier d'intervention
+
+- concerné: technicien
+- gestion/io: un "dossier" associé dans l'application à l'intervention en cours.
+- acceptation: le technicien peut associer au dossier, bon compris, toute pièce dont l'entreprise à besoin. Photos avant/après, pièces utilisées, consommables utilisés. Voir questions pour la formalisation de ces points.
+- priorité: moyenne
+  
+*** Etre averti de la date et l'heure de l'intervention
+
+- concerné: client final
+- getsion/io: activé lorsqu'une intervention est convenue et assignée par un planificateur.
+- acceptation: le client reçoit un e-mail ou un SMS une semaine et un jour avant celle-ci.
+- Priorité: moyenne
+
+** Besoins non fonctionnels
+
+Formulez chaque exigence de façon mesurable ou vérifiable :
+
+- Performance et scalabilité :
+  - réponse serveur pour une requête: < 500ms
+  - temps jusqu'à la page utilisable: < 3s
+  - charge simultanée: pas de limite au vu du volume pro/client
+- Sécurité et confidentialité :
+  - Authentification: un token json dans une fermeture lexicale.
+  - gestion des droits: planificateurs, techniciens.
+  - chiffrement: à déterminer en fonction des informations indispensables à conserver et le temps de traitement / coût des serveurs.
+  - conformité: RGPD
+- Disponibilité et fiabilité :
+  - 24/7, sans faute, les equipes travaillent sur des pannes ...
+  - tolérance aux pannes: très grand si l'on emploi une projection temporaire à un flux d'évènement immuables
+  - sauvegarde: régulière et aisée, pas de delta/compression lourde à faire (si ... voir plus haute)
+  - reprise: peut être lente, au test sur le staging, voir si ajouter la vue (la "projection")
+- Ergonomie et accessibilité :
+  - Simplicité de prise en main: même avec gants, peu/pas de lumière naturelle
+  - compatibilité écrans/terminaux: uniquement des smartphones (à voir aux question, quel genre ?)
+  - normes d'accessibilité: moins importante qu'un site généraliste, mais important peut-être pour les planificateurs ?
+- Maintenabilité et portabilité :
+  - Facilité d'évolution: programmation typée avec combinateurs lorsque judicieux (in the small) et modulaire/OO (in the large)
+  - observabilité: à terme, possibilité de suivre les logs, les signes de vies, les alertes pour nous (l'équipe tech).
+  - compatibilité navigateurs ou OS: Android et iOS pour l'application technicien, controle des équipements par l'entreprise pour le backoffice (firefox sous openBSD) ?
+- Interopérabilité et exploitation : Formats d'échange, logs, hébergement, déploiement.
+
+
+#+begin_src plantuml :file activity-a.svg
+start
+:Distribution des tâches;
+fork
+:P1 Envoie des plannings quotidiens;
+fork again
+:P2 Envoie des plannings quotidiens;
+fork again
+:P3 Envoie des plannings quotidiens;
+end fork
+stop
+#+end_src
