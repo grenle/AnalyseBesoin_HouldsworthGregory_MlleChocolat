@@ -63,10 +63,38 @@
   supplémentaire -- motivation, validation par hierarchie, ...) Est-ce
   une modification ou un nouvel évènement qui change la présentation,
   pas les données ?
-- Les SMS/e-mail client sont-ils automatiques ou manuel, à la planification ou au départ technicien ?)
+- Les SMS client sont-ils automatiques ou manuels, à la planification ou au départ technicien ?)
 - Sous quelle forme le client reçoit-il son bon ? (PDF par e-mail, téléchargement via un lien, impression/envoi manuel ?)
 - Ou se trouve les données clients, sites, partenaires, fournisseurs et historique et quelles sont les structures existentes ? Faudra-t-il importer ces données ?
 - Quels sont les critèes de réussite les plus importants: délai facture de 10/15jours → ?, photos attachées au dossier ?
+
+* Persona
+
+Nom / Rôle : [Prénom] – [Rôle dans le système]
+Citation : « [Phrase résumant son besoin] »
+Contexte & Matériel : [Lieu, appareil principal, fréquence]
+Profil technique : [Niveau d'aisance + contraintes d'accessibilité éventuelles]
+Objectif principal : [Ce qu'il veut accomplir]
+Frustrations : [2 ou 3 blocages majeurs]
+Scénario type : [Action concrète du début à la fin]
+
+** Bob — technicien expérimenté
+
+#+begin_quote
+C'est vraiment insupportable de ne pas savoir avant la veille quelles interventions sont à venir.
+#+end_quote
+
+- Contexte & Matériel :: chez le client, smartphone Android gen-2, tous les jours suivant le planning
+- Profil technique :: peu à l’aise avec le numérique, n'utilise son smartphone que pour appel/sms.
+- Objectif principal :: voir son emploi du temps à l'avance pour organiser le reste de sa vie.
+- frustrations :: remplir trois bons d'intervention, garder les photos sur son appareil au cas ou, devoir noter les pièces changées sur un bout de papier qui part on ne sait où.
+  
+** Éléonore  — jeune technicienne
+
+- Contexte & Matériel :: chez le client, iPhone gen-1, tout le temps, travail et loisir.
+- Profil technique :: très à l'aise avec l'usage généraliste du smartphone, utilise les réseaux sociaux, des apps de streaming.
+- Objectif principal :: remplir un bilan d'intervention bien propre et proposer un bon d'intervention aussi rigoureux que son intervention technique.
+- frustrations :: les applications qui paniquent sans réseau, devoir entrer des informations déjà connues
 
 * Analyse Besoin
 
@@ -179,6 +207,7 @@ Formulez chaque exigence de façon mesurable ou vérifiable :
   - observabilité: à terme, possibilité de suivre les logs, les signes de vies, les alertes pour nous (l'équipe tech).
   - compatibilité navigateurs ou OS: Android et iOS pour l'application technicien, controle des équipements par l'entreprise pour le backoffice (firefox sous openBSD) ?
 - Interopérabilité et exploitation : Formats d'échange, logs, hébergement, déploiement.
+
 
 
 #+begin_src plantuml :file activity-a.svg
