@@ -396,3 +396,13 @@ stop
 #+end_src
 
 #+HTML: <img src="./activity-a.svg">
+
+#+begin_src plantuml :file diagrams/architecture.svg :exports results
+@startuml
+Alice -> Bob: Authentication Request
+Bob --> Alice: Authentication Response
+@enduml
+#+end_src
+
+#+RESULTS:
+[[file:diagrams/architecture.svg]]
