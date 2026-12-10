@@ -380,8 +380,6 @@ Formulez chaque exigence de façon mesurable ou vérifiable :
   - compatibilité navigateurs ou OS: Android et iOS pour l'application technicien, controle des équipements par l'entreprise pour le backoffice (firefox sous openBSD) ?
 - Interopérabilité et exploitation : Formats d'échange, logs, hébergement, déploiement.
 
-
-
 #+begin_src plantuml :file diagrams/activity-a.svg :exports results
 start
 :Distribution des tâches;
@@ -397,3 +395,19 @@ stop
 
 #+RESULTS:
 [[file:diagrams/activity-a.svg]]
+
+* Maquettes
+
+** Arborescence et parcours
+
+#+begin_src plantuml :file diagrams/maquettes-arbparc.svg :exports results
+@startmindmap
+,* Accueil
+,** Calendrier
+,** Jour
+,** Intervention
+@endmindmap
+#+end_src
+
+
+Je dois faire des maquettes d'application: Arborescence et parcours, Wireframes basse fidélité, Maquette haute fidélité sur Figma, Prototype navigable. Pour la première, Arborescence et parcours, puis-je utiliser un des types d'UML proposé par PlantUML ?
