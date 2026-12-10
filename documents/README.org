@@ -409,5 +409,8 @@ stop
 @endmindmap
 #+end_src
 
+#+RESULTS:
+[[file:diagrams/maquettes-arbparc.svg]]
+
 
 Je dois faire des maquettes d'application: Arborescence et parcours, Wireframes basse fidélité, Maquette haute fidélité sur Figma, Prototype navigable. Pour la première, Arborescence et parcours, puis-je utiliser un des types d'UML proposé par PlantUML ?
