@@ -382,7 +382,7 @@ Formulez chaque exigence de façon mesurable ou vérifiable :
 
 
 
-#+begin_src plantuml :file activity-a.svg
+#+begin_src plantuml :file diagrams/activity-a.svg
 start
 :Distribution des tâches;
 fork
@@ -395,14 +395,5 @@ end fork
 stop
 #+end_src
 
-#+HTML: <img src="./activity-a.svg">
-
-#+begin_src plantuml :file diagrams/architecture.svg :exports results
-@startuml
-Alice -> Bob: Authentication Request
-Bob --> Alice: Authentication Response
-@enduml
-#+end_src
-
 #+RESULTS:
-[[file:diagrams/architecture.svg]]
+[[file:diagrams/activity-a.svg]]
