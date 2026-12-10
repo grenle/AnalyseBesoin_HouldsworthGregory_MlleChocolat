@@ -382,7 +382,7 @@ Formulez chaque exigence de façon mesurable ou vérifiable :
 
 
 
-#+begin_src plantuml :file diagrams/activity-a.svg
+#+begin_src plantuml :file diagrams/activity-a.svg :exports results
 start
 :Distribution des tâches;
 fork
