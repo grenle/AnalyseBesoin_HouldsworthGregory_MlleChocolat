@@ -4,69 +4,107 @@
 
 * Questions
 
-- L'équipe de planification est-elle stable dans le temps ?
-- Les techniciens sont-ils tous également habilités ?
-- Qui signe le bon: client et technicien ?
+** métier
+
+- L'équipe de planification est-elle stable dans le temps ? Peu. CDI
+  quelques CDD.
+- Les techniciens sont-ils tous également habilités ? Tous.
+- Le client signe le bon ... /et/ technicien ? Non.
 - quels sont les types d'intervention (contrat, urgence, suivi)
-- Pour éviter une contre-visite, un technicien peut-il soumettre un devi automatique au client en cas de changement de pièce couteuse (la pièce et/ou le remplacement)
+- Pour éviter une contre-visite, un technicien peut-il soumettre un
+  devi automatique au client en cas de changement de pièce couteuse
+  (la pièce et/ou le remplacement). Maintenance, instalation depanage
 - Pour une intervention de type entretien "Attestation d'entretien"
-  doit-elle être délivrée ? Sous quelle forme ?
-- Comment sont réalisés les emplois du temps ?
+  doit-elle être délivrée ? Sous quelle forme ? Non.
+- Comment sont réalisés les emplois du temps ? Il y a 3 planners,
+  logiciels, tech.
   - Les techniciens sont-ils alloués à un planificateur ? Par zone ?
   - Avec quelle avance moyenne les emplois du temps sont-ils connus ?
-  - Comment les changements sont-ils gérés (urgence, absence
-    technicien, changement client) ? Combien de temps faut-il en
-    moyenne pour réattribuer une intervention dans les deux cas ?
-    Lorsque judicieux, faut-il que l'app technicien pousse la nouvelle
-    intervention dès quelle est enregistrée ? Sous quelle forme ?
-    Comment les ramifications sont-elles traités (changement de
-    planning pour plusieurs techniciens, retard pour les clients ...)
+    Pas d'affectations
+- Comment les changements sont-ils gérés (urgence, absence technicien,
+  changement client) ? Combien de temps faut-il en moyenne pour
+  réattribuer une intervention dans les deux cas ? Par SMS, maintenant
+  dans l'app. Réattribution +- jour.  Lorsque judicieux, faut-il que
+  l'app technicien pousse la nouvelle intervention dès quelle est
+  enregistrée ? Sous quelle forme ?  Comment les ramifications
+  sont-elles traités (changement de planning pour plusieurs
+  techniciens, retard pour les clients ...)
 - A quoi ressemble le SMS du soir, est-il structuré ? Si oui, peut-on
-  s'en inspirer pour la maquette de l'app ?
+  s'en inspirer pour la maquette de l'app ? Tableau Xcel.
 - Quels documents, hors bons et photos, sont-ils créés dans le cadre
-  d'un intervention ?
+  d'un intervention ? Client adrresse, tel, type, equipement marque
+  modele, creneau hor, description probleme, consigne accès
 - Les techniciens possèdent-ils un badge ? (pour identification rapide
-  dans l'app)
-- Un bon pour le client, un bon pour l'entreprise, ... un bon pour
-  l'assurance ? Sous quelle forme faut-il les envoyer aux autres ?
-  Pour l'entreprise, peut-elle les conserver uniquement en numérique ?
-  Combien de temps faut-il les conserver, avec les dossiers
-  d'intervention ? Les tâches plus anciennes peuvent-elles être mise
-  sur du stockage plus lent, moins interrogeable.
-- De quelles informations doivent disposer les planificateurs en temps
-  +/- réel (statut technicien - en route, travail, pause, mort, statut
-  intervention - diagnostic, en cours, en attende de pièce)
-- Si l'application reste locale jusqu'à l'obtention du réseau et se
-  synchronise, comment se gère les conflits ?
-- rubrique obligatoires sur l bon ?
-- les champs devraient-ils être préremplis ? Lesquels ? (limite saisie
-  avec gants)
-- Les techniciens doivent-ils saisir des données bien typées
-  (checklists, BOM, ...), peuvent-ils enregistrer des notes vocales ?
-  Sont-elles aussi stockées sur le serveur ? Quel est le cadre légal
-  pour ces documents ?
-- Combien de photos sont prises, quand (avant, pendant,
-  après). Sont-elles localement dans un dossier séparé du dossier
-  perso voir du dossier image du profil ? Ces fichiers doivent-ils
-  porter des informations supplémentaires (GPS, date et heure) ?
-- La signature sur mobile suffit-elle pour les cas de litiges ?
-  Quelles informations doivent accompagner la signature (nom,
-  fonction, date/heure, motifs refus sans signature -- et alors: l'un OU l'autre ?) ?
-- A quoi ressemble le document final ?
-- Quels sont les principaux facteurs de lenteur pour la facturation:
-  la saisie, la vérification des infos et tarifs appliqués, la
-  validation ?
-- De quoi a besoin l'assistante: validation (avec aide), revue bons avant enoi compta, veut-elle exporter (vers logiciel facturation, PDF, ...)
-- Peut-on classifier les litiges, si oui: quels sont les plus fréquents, que peut-on faire techniquement pour qu'ils le soient moins ?
+  dans l'app) Oui (parfait pour login: par badge QR ? ou barcode)
+- Peut-on classifier les litiges, si oui: quels sont les plus
+  fréquents, que peut-on faire techniquement pour qu'ils le soient
+  moins ? Client pas satisfait, on se refere au devis. Renvoi tech.
 - Un bon validé peut-il être modifier ou supprimer (a priori non
   ... mais si oui, par qui, et dans quel cadre, avec quels documents
   supplémentaire -- motivation, validation par hierarchie, ...) Est-ce
   une modification ou un nouvel évènement qui change la présentation,
-  pas les données ?
-- Les SMS client sont-ils automatiques ou manuels, à la planification ou au départ technicien ?)
-- Sous quelle forme le client reçoit-il son bon ? (PDF par e-mail, téléchargement via un lien, impression/envoi manuel ?)
-- Ou se trouve les données clients, sites, partenaires, fournisseurs et historique et quelles sont les structures existentes ? Faudra-t-il importer ces données ?
-- Quels sont les critèes de réussite les plus importants: délai facture de 10/15jours → ?, photos attachées au dossier ?
+  pas les données ? Planificateur. Nouveau document.
+- Quels sont les critèes de réussite les plus importants: délai
+  facture de 10/15jours → <?>, photos attachées au dossier ? En prio
+  trouve les informations les plus riches. Plus organisés.
+- Les SMS client sont-ils automatiques ou manuels, à la planification
+  ou au départ technicien ?). Dépend, en sorte d'être automatique,
+  problème, le plannificateur vérifie le contenu. Perte de temps.
+- Sous quelle forme le client reçoit-il son bon ? (PDF par e-mail,
+  téléchargement via un lien, impression/envoi manuel ?). Peu
+  importe. Structuré avant tout.
+  
+** contraintes techniques
+
+- L'entreprise décide-t-elle des machines utilisée par les
+  planificateurs ? Outil dédiés par intervention, fournis,
+  défaillance, repasse centre. Par contre sur l'app, notification
+  qu'un tech besoin équipement. Ordi entreprise.
+
+** données et RGPD
+
+- rubrique obligatoires sur le bon ? Nom/prénom/adresse/tel, type
+  intervention, coût détaillé en PDF, MVP affichage.
+- les champs devraient-ils être préremplis ? Lesquels ? (limite saisie
+  avec gants). Oui.
+- Un bon pour le client, un bon pour l'entreprise, ... un bon pour
+  l'assurance ? Lecture seule. Sous quelle forme faut-il les envoyer
+  aux autres ? Pour l'entreprise, peut-elle les conserver uniquement
+  en numérique ?  Combien de temps faut-il les conserver, avec les
+  dossiers d'intervention ? Archive. Les tâches plus anciennes
+  peuvent-elles être mise sur du stockage plus lent, moins
+  interrogeable. Stockage lent: ne sait pas. Selon performance.
+- De quelles informations doivent disposer les planificateurs en temps
+  +/- réel (statut technicien - en route, travail, pause, mort, statut
+  intervention - diagnostic, en cours, en attende de pièce). Planifier
+  / en route / sur place / terminé / client absent / Attente de pièce
+  (opt). Tech n'annule pas.
+- Si l'application reste locale jusqu'à l'obtention du réseau et se
+  synchronise, comment se gère les conflits ? Planificateurs.
+- Les techniciens doivent-ils saisir des données bien typées
+  (checklists, BOM, ...), peuvent-ils enregistrer des notes vocales ?
+  Sont-elles aussi stockées sur le serveur ? Quel est le cadre légal
+  pour ces documents ? Du texte.
+- Combien de photos sont prises, quand (avant, pendant,
+  après). Sont-elles localement dans un dossier séparé du dossier
+  perso voir du dossier image du profil ? Ces fichiers doivent-ils
+  porter des informations supplémentaires (GPS, date et heure) ? Une
+  mini avant + après.
+- La signature sur mobile suffit-elle pour les cas de litiges ?
+  Quelles informations doivent accompagner la signature (nom,
+  fonction, date/heure, motifs refus sans signature -- et alors: l'un
+  OU l'autre ?) ? Oui.
+- A quoi ressemble le document final ?
+- Quels sont les principaux facteurs de lenteur pour la facturation:
+  la saisie, la vérification des infos et tarifs appliqués, la
+  validation ? Processus long parce que l'information transite mal.
+- De quoi a besoin l'assistante: validation (avec aide), revue bons
+  avant enoi compta, veut-elle exporter (vers logiciel facturation,
+  PDF, ...) On peut exporter donnée en CSV output.
+- Ou se trouve les données clients, sites, partenaires, fournisseurs
+  et historique et quelles sont les structures existentes ?
+  Faudra-t-il importer ces données ? Planificateurs. Idéal de puisse
+  importer.
 
 * Persona
 
@@ -356,3 +394,5 @@ fork again
 end fork
 stop
 #+end_src
+
+#+HTML: <img src="./activity-a.svg">
