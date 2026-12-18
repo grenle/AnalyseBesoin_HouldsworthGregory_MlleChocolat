@@ -2,6 +2,105 @@
 #+OPTIONS: toc:nil author:nil date:nil
 #+LATEX_HEADER: \usepackage[a4paper,text={6.25in,9in}, truedimen]{geometry}
 
+Armé d'un QR, est-il possible pour un utilisateur d'une application mobile (React Native) métier de se logger sans autre cérémonie ? L'utilisateur est un technicien du génie climatique, porte des gants, n'est pas très "tech" et "a mieux à faire".
+Oui, c'est tout à fait possible : un QR code peut agir comme un jeton d'authentification instantané pour connecter le technicien sans saisie clavier.
+Cette approche, très courante sur le terrain (logistique, maintenance), élimine le besoin de retirer ses gants pour taper un identifiant ou un mot de passe.
+Comment l'implémenter en React Native
+Pour que la connexion soit immédiate et sécurisée, voici l'architecture recommandée :
+1. Contenu du QR Code : Le code (imprimé sur son badge, un autocollant sur sa tablette ou son camion) contient un jeton unique et aléatoire (un Opaque Token ou un UUID signé), jamais son mot de passe en clair.
+2. Ouverture de l'application :
+  - Via la caméra native du téléphone : Configurez un Deep Link (Universal Links sur iOS / App Links sur Android). Le technicien pointe sa caméra sur le QR code, appuie sur la bannière qui s'affiche, et l'app s'ouvre directement sur son espace.
+  - Via un bouton dans l'app : Si l'app est déjà ouverte, un gros bouton « Scanner mon badge » lance la caméra (react-native-vision-camera) et lit le code automatiquement.
+3. Validation et maintien de session : L'application envoie le jeton scanné à votre serveur, qui lui renvoie un couple Access Token / Refresh Token. Stockez ces jetons de manière sécurisée (react-native-keychain) pour que le technicien n'ait pas à rescanner son badge à chaque réouverture de l'app.
+Points d'attention pour le terrain
+- Sécurité en cas de perte : Si le badge est perdu, un administrateur doit pouvoir révoquer le jeton associé en un clic depuis le back-office et générer un nouveau QR code.
+- Usage hors-ligne (sous-sols, chaufferies) : Assurez-vous que la session persiste localement grâce au Refresh Token, afin qu'il ne soit pas déconnecté s'il perd le réseau en plein milieu d'une intervention.
+- Ergonomie : Prévoyez des boutons de validation très larges pour la suite de son parcours, car les écrans tactiles réagissent parfois mal avec des gants de travail.
+Pour que je puisse vous orienter vers la meilleure solution technique, pourriez-vous me préciser :
+- Le support du QR code (badge physique, autocollant, email)
+- Si les techniciens utilisent des téléphones personnels ou une flotte d'entreprise (MDM)
+- Votre système d'authentification actuel (Firebase, Auth0, API maison, etc.)
+Le système actuel est fait de papier ;-). Le QR est sur un badge physique. Les appareils sont les téléphones personnels des employés. Les gants et l'absence de réseau dictent déjà le projet, vous avez raison d'en souligner l'importance pour l'UI et les refresh token.
+C'est un cas d'école passionnant, car vous partez d'une feuille blanche : vous avez le luxe de concevoir l'expérience utilisateur idéale sans dette technique.
+Puisque les techniciens utilisent leurs téléphones personnels (BYOD) et qu'ils passent du papier au numérique, l'adoption est votre plus grand défi. Si l'application est pénible à ouvrir la première fois, ils retourneront au papier.
+Voici comment structurer l'architecture pour que l'onboarding et l'usage quotidien soient invisibles :
+1. L'onboarding magique (Zéro friction)
+Comme ils n'ont pas de flotte gérée par l'entreprise (MDM), ils vont devoir télécharger l'application eux-mêmes sur l'App Store ou Google Play.
+- Le principe du QR code universel : Le QR code sur le badge contient une URL de type https://votreentreprise.fr.
+- Premier scan (app non installée) : Le technicien scanne son badge avec l'appareil photo de son téléphone. La page web s'ouvre et le redirige automatiquement vers le bon store pour télécharger l'app.
+- Scans suivants (app installée) : Grâce aux Universal Links (iOS) et App Links (Android), le téléphone intercepte l'URL. Il n'ouvre pas le navigateur : il lance directement l'application et connecte le technicien. Aucune saisie, aucun mot de passe à créer.
+2. La sécurité sur téléphone personnel (BYOD)
+Un badge physique peut être oublié sur un chantier ou vu par quelqu'un d'autre.
+- Le piège de la réutilisation : Si le QR code est statique, n'importe qui qui le prend en photo peut se connecter sur son propre téléphone.
+- La solution (Binding d'appareil) : Lors du premier scan, l'application génère un identifiant unique lié au téléphone (via react-native-keychain) et l'associe au compte du technicien côté serveur. Si un autre téléphone scanne le même badge plus tard, le serveur bloque la connexion et demande une validation (ou un code PIN à 4 chiffres défini à la première ouverture, très facile à taper même avec des gants sur un gros pavé numérique).
+3. Le vrai défi : le mode « Zéro Réseau » (Offline-First)
+En génie climatique (chaufferies en sous-sol, locaux techniques blindés, zones blanches), le réseau disparaît souvent.
+- Authentification : Ne mettez pas d'expiration courte sur le Refresh Token (ou gérez la déconnexion uniquement sur action explicite de l'admin). Si l'app essaie de rafraîchir le token en sous-sol et échoue faute de réseau, elle ne doit surtout pas renvoyer le technicien sur l'écran de connexion.
+- Stockage des données : Ne vous contentez pas d'un simple cache. Utilisez une vraie base de données locale embarquée dans l'app (comme WatermelonDB ou SQLite avec synchronisation). Le technicien télécharge sa tournée le matin au dépôt (en Wi-Fi ou 4G), remplit ses bons d'intervention en sous-sol sans réseau, et l'app synchronise les données silencieusement dès qu'il remonte à la surface.
+4. L'interface « Spécial Gants »
+- Zones tactiles : Des boutons d'au moins 60x60 pixels avec beaucoup d'espace entre eux pour éviter les erreurs de frappe.
+- Moins de texte, plus d'actions : Remplacez les champs texte par des boutons à bascule (Oui / Non / À surveiller), des listes de choix rapides, et utilisez la dictée vocale native du téléphone pour les commentaires libres (beaucoup plus rapide que de taper avec des gants).
+- Contraste élevé : Les chaufferies sont souvent sombres et les toitures très ensoleillées. Prévoyez une interface très contrastée (noir sur blanc pur ou mode sombre très marqué).
+Souhaitez-vous que nous approfondissions l'un de ces aspects techniques pour démarrer votre architecture :
+La stack de synchronisation hors-ligne (ex: WatermelonDB, PowerSync, ou une file d'attente maison)La sécurisation du parcours BYOD (gestion du renouvellement de badge ou changement de téléphone)L'architecture Backend / Base de données la plus simple pour remplacer vos fiches papier
+C'est un cas d'école passionnant, car vous partez d'une feuille blanche : vous avez le luxe de concevoir l'expérience utilisateur idéale sans dette technique.
+Puisque les techniciens utilisent leurs téléphones personnels (BYOD) et qu'ils passent du papier au numérique, l'adoption est votre plus grand défi. Si l'application est pénible à ouvrir la première fois, ils retourneront au papier.
+Voici comment structurer l'architecture pour que l'onboarding et l'usage quotidien soient invisibles :
+1. L'onboarding magique (Zéro friction)
+Comme ils n'ont pas de flotte gérée par l'entreprise (MDM), ils vont devoir télécharger l'application eux-mêmes sur l'App Store ou Google Play.
+- Le principe du QR code universel : Le QR code sur le badge contient une URL de type https://votreentreprise.fr.
+- Premier scan (app non installée) : Le technicien scanne son badge avec l'appareil photo de son téléphone. La page web s'ouvre et le redirige automatiquement vers le bon store pour télécharger l'app.
+- Scans suivants (app installée) : Grâce aux Universal Links (iOS) et App Links (Android), le téléphone intercepte l'URL. Il n'ouvre pas le navigateur : il lance directement l'application et connecte le technicien. Aucune saisie, aucun mot de passe à créer.
+2. La sécurité sur téléphone personnel (BYOD)
+Un badge physique peut être oublié sur un chantier ou vu par quelqu'un d'autre.
+- Le piège de la réutilisation : Si le QR code est statique, n'importe qui qui le prend en photo peut se connecter sur son propre téléphone.
+- La solution (Binding d'appareil) : Lors du premier scan, l'application génère un identifiant unique lié au téléphone (via react-native-keychain) et l'associe au compte du technicien côté serveur. Si un autre téléphone scanne le même badge plus tard, le serveur bloque la connexion et demande une validation (ou un code PIN à 4 chiffres défini à la première ouverture, très facile à taper même avec des gants sur un gros pavé numérique).
+3. Le vrai défi : le mode « Zéro Réseau » (Offline-First)
+En génie climatique (chaufferies en sous-sol, locaux techniques blindés, zones blanches), le réseau disparaît souvent.
+- Authentification : Ne mettez pas d'expiration courte sur le Refresh Token (ou gérez la déconnexion uniquement sur action explicite de l'admin). Si l'app essaie de rafraîchir le token en sous-sol et échoue faute de réseau, elle ne doit surtout pas renvoyer le technicien sur l'écran de connexion.
+- Stockage des données : Ne vous contentez pas d'un simple cache. Utilisez une vraie base de données locale embarquée dans l'app (comme WatermelonDB ou SQLite avec synchronisation). Le technicien télécharge sa tournée le matin au dépôt (en Wi-Fi ou 4G), remplit ses bons d'intervention en sous-sol sans réseau, et l'app synchronise les données silencieusement dès qu'il remonte à la surface.
+4. L'interface « Spécial Gants »
+- Zones tactiles : Des boutons d'au moins 60x60 pixels avec beaucoup d'espace entre eux pour éviter les erreurs de frappe.
+- Moins de texte, plus d'actions : Remplacez les champs texte par des boutons à bascule (Oui / Non / À surveiller), des listes de choix rapides, et utilisez la dictée vocale native du téléphone pour les commentaires libres (beaucoup plus rapide que de taper avec des gants).
+- Contraste élevé : Les chaufferies sont souvent sombres et les toitures très ensoleillées. Prévoyez une interface très contrastée (noir sur blanc pur ou mode sombre très marqué).
+Souhaitez-vous que nous approfondissions l'un de ces aspects techniques pour démarrer votre architecture :
+La stack de synchronisation hors-ligne (ex: WatermelonDB, PowerSync, ou une file d'attente maison)
+La sécurisation du parcours BYOD (gestion du renouvellement de badge ou changement de téléphone)
+L'architecture Backend / Base de données la plus simple pour remplacer vos fiches papier
+Pour lire un QR code en React Native aujourd'hui, je recommande sans hésiter react-native-vision-camera (avec son scanner de codes intégré).
+C'est la référence absolue de l'écosystème React Native moderne. Contrairement aux anciennes bibliothèques (souvent abandonnées ou lentes), elle s'appuie directement sur les moteurs natifs les plus performants du marché : Google ML Kit sur Android et Apple Vision sur iOS.
+Voici pourquoi c'est le meilleur choix pour vos techniciens :
+- Vitesse fulgurante : La détection se fait en quelques millisecondes dès que le badge entre dans le champ. Le technicien n'a pas besoin de "viser" parfaitement ni de rester immobile.
+- Tolérance aux conditions difficiles : Comme elle utilise l'IA native d'Apple et Google, elle lit très bien les QR codes légèrement rayés, sales, mal éclairés (fond d'une camionnette) ou inclinés.
+- Contrôle du flash (Torche) : Très utile dans une chaufferie sombre, vous pouvez activer la lampe torche du téléphone en un clic pendant le scan.
+L'alternative si vous utilisez Expo
+Si vous démarrez votre projet avec Expo (ce que je conseille fortement pour aller vite sur un projet neuf), vous avez deux options :
+1. expo-camera (intègre nativement le scan de QR code via onBarcodeScanned). C'est le plus simple à mettre en place : zéro configuration native, ça marche immédiatement.
+2. react-native-vision-camera (compatible avec Expo via un Development Build). C'est légèrement plus long à configurer au départ, mais beaucoup plus rapide et réactif à l'usage.
+Le cas particulier du premier scan (hors app)
+N'oubliez pas que pour la toute première fois, le technicien n'a pas encore votre application. Il utilisera simplement l'application Appareil Photo par défaut de son iPhone ou de son Android. Vous n'avez donc aucun outil à coder pour cette étape : c'est le système d'exploitation qui lit le QR code et ouvre le lien web.
+Allez-vous développer l'application avec Expo ou en React Native pur (Bare CLI) ? Cela déterminera la configuration exacte et les bibliothèques associées (comme le stockage sécurisé ou la base de données locale).
+Restez sur Expo sans aucune hésitation. Aujourd'hui, Expo est non seulement recommandé officiellement par l'équipe de React Native comme le standard par défaut, mais il n'est en rien "moins bien" que du React Native pur.
+La vieille réputation d'Expo (« c'est limité, on est bloqué dès qu'on veut faire du natif ») appartient au passé grâce au système des Development Builds (EAS Build) et du Prebuild (CNG).
+Pourquoi Expo est idéal pour votre projet terrain :
+- Accès total au code natif : Vous pouvez installer n'importe quelle bibliothèque native complexe, y compris react-native-vision-camera pour le scan ultra-rapide ou WatermelonDB / expo-sqlite pour le mode hors-ligne en sous-sol. Expo génère automatiquement les dossiers ios et android propres à la volée.
+- Configuration des Deep Links simplifiée : Configurer les Universal Links (iOS) et App Links (Android) pour que le scan du badge ouvre l'app est un vrai casse-tête en React Native pur. Avec Expo (expo-router), cela se configure en quelques lignes dans un fichier app.json.
+- Mises à jour à chaud (EAS Update) : C'est un avantage énorme pour vos techniciens. Si vous corrigez un bug d'interface ou ajoutez un champ sur un bon d'intervention, vous pouvez pousser la mise à jour directement dans l'application sans que le technicien n'ait besoin de passer par l'App Store ou Google Play.
+- Modules natifs robustes inclus : Vous avez déjà tout sous la main et maintenu par l'équipe d'Expo : expo-secure-store (équivalent de Keychain pour garder le token de connexion à vie), expo-sqlite, expo-file-system (pour stocker les photos des installations en local avant synchronisation), etc.
+La stack idéale sous Expo pour votre besoin :
+1. Navigation & Deep Links : expo-router (gère nativement l'ouverture de l'app via l'URL du QR code).
+2. Scan QR : expo-camera pour démarrer vite (largement suffisant pour un badge propre), avec la possibilité de basculer vers react-native-vision-camera si vous voulez encore plus de réactivité.
+3. Stockage de la session : expo-secure-store pour sauvegarder le jeton d'authentification de manière chiffrée.
+4. Base de données locale (Offline) : expo-sqlite (qui a été entièrement réécrit récemment et est ultra-rapide) couplé à un ORM léger comme Drizzle ORM, ou PowerSync / WatermelonDB si la synchronisation bidirectionnelle est complexe.
+Maintenant que la base technique (Expo) est validée, souhaitez-vous voir comment structurer l'URL du QR code et le flux de connexion dans expo-router pour que le scan du badge soit 100 % transparent ?
+
+
+1. application technicien
+   1. Setup (mise en place react-native / paquets utiles / ...
+   2. Nettoyage des pages "tuto/exemple"
+   3. Auth (QR) -- puis binding avec le compte en question
+   4. Calendrier du jour (factice)
+
 * Questions
 
 ** métier
@@ -33,7 +132,8 @@
   s'en inspirer pour la maquette de l'app ? Tableau Xcel.
 - Quels documents, hors bons et photos, sont-ils créés dans le cadre
   d'un intervention ? Client adrresse, tel, type, equipement marque
-  modele, creneau hor, description probleme, consigne accès
+  modele, creneau hor, description probleme, consignes accès
+  (digicode, ...)
 - Les techniciens possèdent-ils un badge ? (pour identification rapide
   dans l'app) Oui (parfait pour login: par badge QR ? ou barcode)
 - Peut-on classifier les litiges, si oui: quels sont les plus
@@ -76,7 +176,7 @@
   interrogeable. Stockage lent: ne sait pas. Selon performance.
 - De quelles informations doivent disposer les planificateurs en temps
   +/- réel (statut technicien - en route, travail, pause, mort, statut
-  intervention - diagnostic, en cours, en attende de pièce). Planifier
+  intervention - diagnostic, en cours, en attende de pièce). Planifié
   / en route / sur place / terminé / client absent / Attente de pièce
   (opt). Tech n'annule pas.
 - Si l'application reste locale jusqu'à l'obtention du réseau et se
@@ -402,10 +502,45 @@ stop
 
 #+begin_src plantuml :file diagrams/maquettes-arbparc.svg :exports results
 @startmindmap
-,* Accueil
-,** Calendrier
-,** Jour
-,** Intervention
+,* App Technicien CVC
+,** 1. Planning (Accueil)
+,*** Vue Jour (Défaut)
+,**** Carte intervention en cours (Mise en avant)
+,**** Liste chronologique du jour
+,*** Vue Semaine (J à J+7+)
+,**** Sélecteur de dates horizontal
+,**** Aperçu charge quotidienne
+,*** Alertes & Changements
+,**** Bannière de modification planning
+,**** Historique des notifications push
+,** 2. Dossier d'Intervention (Contextuel)
+,*** En-tête Statut
+,**** Statut actuel (Planifié = Lecture seule)
+,**** Bouton d'action unique (* -> En route -> Sur place -> Terminé -> *)
+,**** Bouton d'exception (Client absent / Attente pièce)
+,*** Infos Client & Accès
+,**** Adresse, digicode, contact téléphonique (Appel 1-clic)
+,*** Équipement & Diagnostic
+,**** Fiche équipement (Marque, Modèle, N° série)
+,**** Modification / Ajout type de panne
+,*** Photos Avant / Après
+,**** Caméra rapide (Tag auto "Avant" ou "Après")
+,**** Galerie de contrôle
+,*** Demande de Pièce Détachée
+,**** Recherche / Saisie référence ou photo plaque signalétique
+,**** Statut temps réel (En stock centrale / À commander)
+,**** Notification réponse magasinier
+,*** Clôture & Signature
+,**** Résumé des actions et pièces
+,**** Zone de signature tactile plein écran (Client)
+,**** Génération PDF & Envoi auto
+,** 3. Suivi Pièces & Stock
+,*** Mes demandes en cours
+,**** Badge statut (Disponible centrale / Commandée / Reçue)
+,*** Historique des interventions passées
+,** 4. Profil & Réglages
+,*** Mode contraste élevé / Taille police
+,*** État synchronisation hors-ligne
 @endmindmap
 #+end_src
 
@@ -413,4 +548,79 @@ stop
 [[file:diagrams/maquettes-arbparc.svg]]
 
 
-Je dois faire des maquettes d'application: Arborescence et parcours, Wireframes basse fidélité, Maquette haute fidélité sur Figma, Prototype navigable. Pour la première, Arborescence et parcours, puis-je utiliser un des types d'UML proposé par PlantUML ?
+Key Differences
+- Scope of termination: A flow final node destroys tokens arriving on one branch without affecting the rest of the activity. An activity final node ends the whole activity as soon as a token reaches it, cutting short any other running flows.
+- UML notation: A flow final node looks like a circle with an X inside. An activity final node looks like a bullseye—a solid filled circle inside a hollow outer ring.
+- Behavior with parallel flows: When you fork into parallel branches, use a flow final node on a branch that finishes early or should simply end there while other branches keep going. Use an activity final node when reaching that point means the whole workflow is done (or aborted).
+When to Use Which
+- Flow final node: Suppose an order splits into charging the card and logging analytics. If logging analytics finishes early and doesn't need to sync back up, a flow final node ends just that branch while charging the card continues. For more details on control nodes, see the UML Diagrams control nodes guide or the Sparx Systems activity diagram tutorial.
+- Activity final node: Suppose a payment fails and cancels the entire checkout process. A token hitting the activity final node immediately stops the whole activity, even if a background check or notification branch was still running.
+
+A React native element, with getter/setter from "useCameraPermissions" in "expo-camera", waits until permissions are not null. Clearly a partial function. Can we easily add a timeout and/or number of retries before giving up ?
+
+#+begin_src plantuml :file diagrams/activity.svg :exports results
+@startuml
+title App Initialisation
+start
+:Read Token;
+switch (Token?)
+case ( Missing/Empty )
+  :Attempt QR acquisition;
+  while (Camerap perm null ?)
+  :wait (PARTIAL);
+  endwhile
+  if (Perm Granted ?) then (yes)
+  else (no)
+    :Host Manages Perms;
+    stop
+  endif
+case ( Present ) 
+case ( Store Read Error )
+  :Meditation;
+  stop
+endswitch
+:General Page;
+stop
+@enduml
+#+end_src
+
+#+RESULTS:
+[[file:diagrams/activity.svg]]
+
+
+#+begin_src plantuml :file diagrams/wireframe.svg :exports results
+@startsalt
+{+
+  {* <b>Thermia</b> | [ Sync: OK ] }
+  --
+  {
+    <b>Bonjour Bob</b> | <i>Jeudi 10 Déc.</i>
+  }
+  {^"Intervention en cours (Urgent)"
+    <b>Résidence Les Lilas - Chaufferie B</b>
+    Panne chaudière gaz (Code erreur E14)
+    .
+    { [ Itinéraire ] | [ Historique & Docs ] }
+    { [ Reprendre l'intervention ] }
+  }
+  .
+  <b>Mes interventions du jour (2 restantes)</b>
+  {#
+    Heure | Client / Équipement | Type | Action
+    14:00 | Tour Horizon - CTA Nord | Maintenance | [ Ouvrir ]
+    16:30 | Mairie Annexe - PAC Air/Eau | Dépannage | [ Ouvrir ]
+  }
+  .
+  --
+  {^"Actions rapides terrain"
+    { [ Scanner QR Équipement ] | [ Créer un devis / Bon ] }
+    { [ Catalogue Pièces / Fluides ] | [ Déclarer une anomalie ] }
+  }
+  --
+  { [ Accueil ] | [ Planning ] | [ Stock Camion ] | [ Paramètres ] }
+}
+@endsalt
+#+end_src
+
+#+RESULTS:
+[[file:diagrams/wireframe.svg]]
